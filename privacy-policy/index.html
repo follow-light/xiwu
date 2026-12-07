@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>惜物隐私政策</title>
+<meta name="description" content="惜物如何处理你的信息：记录只在你的手机里，不用注册。">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="惜物 Thingful">
+<meta property="og:title" content="惜物 · 帮助与支持">
+<meta property="og:description" content="惜物如何处理你的信息：记录只在你的手机里，不用注册。">
+<meta property="og:image" content="https://follow-light.github.io/xiwu/assets/icons/oat.png">
+<meta name="theme-color" content="#FFFBF7">
+<link rel="icon" href="../assets/icons/oat.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icons/oat.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../styles.css?v=20261206c">
+<script src="../site.js?v=20261206c" defer></script>
+
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="../"><img id="logoIcon" src="../assets/icons/oat.png" alt=""><span>惜物</span><small>Thingful</small></a>
+  <nav>
+    <a href="../" class="hide-sm" data-page="home">首页</a>
+    <a href="../support/" data-page="support">支持</a>
+    <a class="btn sm tint" href="../download/" data-page="download">下载</a>
+  </nav>
+</header>
+
+<main id="policy">
+  <section class="sup policy">
+    <div class="wrap">
+      <h1 class="h">隐私政策</h1>
+      <p class="lead muted" style="text-align:center;margin-top:12px">更新日期：2026年12月6日</p>
+      <article class="doc">
+        <p>惜物（Thingful，以下简称「我们」）是一个记录家里东西到期时间的工具。我们的原则是：你记的东西只存在你的手机里；不需要注册账号；没有广告，也不做使用统计。本政策说明惜物会用到哪些权限、在哪几种情况下会联网、联网时发送什么。</p>
+
+        <h2>一、你记录的内容</h2>
+        <ul>
+          <li>物品、日期、照片、补货清单、提醒设置等全部保存在你的手机本地，不会上传到我们的服务器，也不会自动同步到任何云端。</li>
+          <li>备份文件只有在你主动「存一份备份」或「导出表格」时生成，存到哪里由你决定。</li>
+          <li>删除 App 会删除手机上的全部记录；删除后无法恢复，请先备份。</li>
+        </ul>
+
+        <h2>二、会用到的权限</h2>
+        <ul>
+          <li><b>相机</b>：拍包装上的日期、扫条码、拍小票、给物品拍照。照片在手机上识别，不上传。</li>
+          <li><b>相册</b>：从相册选一张照片来识别日期或作为物品照片。</li>
+          <li><b>麦克风与语音识别</b>：「说一句」录入物品。使用手机系统自带的设备端语音识别，惜物不保存、不上传录音。</li>
+          <li><b>通知</b>：每天早上发一条到期汇总。通知在手机上生成，不经过我们的服务器。</li>
+        </ul>
+        <p>以上权限都可以随时在系统设置里关闭，关闭后对应功能不可用，其他功能照常。</p>
+
+        <h2>三、惜物在哪几种情况下联网</h2>
+        <p>除下面列出的情况外，惜物不联网，断网也能正常使用。</p>
+        <ol>
+          <li><b>安卓版激活 Plus</b>（只在你输入激活码时）：发送激活码、本机标识的不可逆加密值（由安卓设备标识加盐后做 SHA-256 计算得到，无法反推出原始标识）、手机型号、App 版本到 <code>api.freshcycleapp.cn</code>。服务器保存激活码的加密值、本机标识的加密值、手机型号和激活时间，用来限制每个激活码最多 3 台设备，并在你查看「已激活的设备」时显示型号。</li>
+          <li><b>安卓版复查授权</b>：已激活的设备大约每 30 天联网确认一次激活码是否仍然有效，只发送服务器签发的授权凭证（其中包含上述两个加密值）。</li>
+          <li><b>安卓官网版检查更新</b>：每天最多一次读取 <code>api.freshcycleapp.cn/app/latest.json</code>，不发送任何你的信息。</li>
+        </ol>
+        <p>为了安全和排查故障，服务器会短期记录访问日志（访问时间、IP 地址和请求的地址）。激活相关的记录中只保存 IP 地址的加密值，用于发现同一激活码被大量设备尝试使用等滥用情况。</p>
+
+        <h2>四、购买</h2>
+        <ul>
+          <li><b>iPhone</b>：在 App 内通过苹果 App Store 购买，付款由苹果处理，我们收不到你的付款信息；购买记录跟随你的 Apple ID，由苹果在设备上校验。</li>
+          <li><b>安卓</b>：在爱发电（afdian.com）购买激活码，付款和订单由爱发电处理，适用爱发电的隐私政策。我们在爱发电后台能看到订单，但不会把订单和你的设备关联起来。</li>
+        </ul>
+
+        <h2>五、第三方组件</h2>
+        <ul>
+          <li><b>Google ML Kit</b>（文字识别、条码识别）：模型随 App 安装在手机上，在设备端完成识别。Google 可能按其政策收集组件运行情况等信息，详见 <a href="https://developers.google.com/ml-kit/terms" rel="noopener">ML Kit 条款</a> 与 <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私政策</a>。</li>
+          <li><b>Apple StoreKit</b>（仅 iPhone）：用于 App 内购买与恢复购买。</li>
+          <li><b>系统语音识别</b>：iPhone 使用 Apple 的设备端语音识别；安卓使用手机系统提供的离线语音识别服务。</li>
+        </ul>
+        <p>惜物不包含广告、统计分析或推送服务商的组件。</p>
+
+        <h2>六、你的权利</h2>
+        <ul>
+          <li>查看与导出：「我的 › 备份与导出」。</li>
+          <li>删除记录：在 App 内删除物品，或删除 App。</li>
+          <li>删除激活记录：在「惜物 Plus › 已激活的设备」中移除设备；需要删除某个激活码的全部记录，请发邮件联系我们。</li>
+        </ul>
+
+        <h2>七、联系我们</h2>
+        <p>邮箱：<a href="mailto:support@freshcycleapp.cn">support@freshcycleapp.cn</a></p>
+
+        <h2>八、政策更新</h2>
+        <p>本政策如有更新，会在本页面和 App 内说明更新日期与主要变化。</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 惜物 Thingful</span>
+    <nav>
+      <a href="../download/">下载</a>
+      <a href="../support/">支持</a>
+      <a href="../privacy-policy/">隐私政策</a>
+      <a href="../user-agreement/">用户协议</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2025141421号-2</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "惜物 Thingful",
+  "short_name": "惜物",
+  "description": "家里的东西，到日子提醒你。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F1EB",
+  "theme_color": "#F7F1EB",
+  "icons": [
+    {
+      "src": "/assets/icons/oat.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
