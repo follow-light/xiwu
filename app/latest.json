@@ -1,14 +1,16 @@
 {
   "schema": 1,
   "date": "2026-12-14",
-  "notes": "### 新增\n- 换手机不用再找我们：在旧手机上停用激活码，或在新手机上把最早激活的那台换下来\n- 消息提醒和 Plus 激活界面重新做了一遍\n### 改动\n- 家底免费记 3 件，更多需要 Plus；已经记下的照样能看、能改\n- Plus 页列出全部权益",
+  "notes": "### 新增\n- 省钱账本：往月回顾和年度账单，年度账单能生成分享图（Plus）\n- 以后的更新在 App 里直接下载安装，有进度条\n- 有新版本时，「我的」上有红点\n- 帮助与反馈里点「加入 QQ 群」直接打开 QQ\n### 改动\n- 中号、锁屏和倒数日小组件需要 Plus",
   "channels": {
     "official": {
-      "build": 50,
-      "version": "1.2.0",
+      "build": 51,
+      "version": "1.3.0",
       "minSupported": 31,
       "apk": {
-        "url": "https://github.com/follow-light/xiwu/releases/download/v1.2.0-50/xiwu-1.2.0-50.apk"
+        "url": "https://github.com/follow-light/xiwu/releases/download/v1.3.0-51/xiwu-1.3.0-51.apk",
+        "sha256": "3ea599368225323840f7e6eba39eeede22626f055e40313107c0d7ffbce3fa23",
+        "size": 73563285
       }
     }
   }
