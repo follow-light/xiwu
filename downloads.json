@@ -1,8 +1,8 @@
 {
   "product": "惜物 Thingful",
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-14",
   "manifestVersion": 2,
-  "appVersion": "1.1.9+39",
+  "appVersion": "1.2.0+44",
   "platforms": [
     {
       "platform": "android",
@@ -10,12 +10,12 @@
       "channel": "官网下载",
       "distribution": "direct_apk",
       "status": "available",
-      "version": "1.1.9+39",
+      "version": "1.2.0+44",
       "minimumSystem": "Android 9 及以上",
-      "updated": "2026-12-07",
-      "size": 111304005,
-      "sha256": "4fbc50e4e2dd85167bb74126debe3f777da5b8ebcab4b617b4d9cc8b360fa55f",
-      "actionUrl": "https://github.com/follow-light/xiwu/releases/download/v1.1.9/xiwu-1.1.9-39.apk"
+      "updated": "2026-12-14",
+      "size": 73294807,
+      "sha256": "e33b87003065bf591b55704a04951a2cbd82fe43f9235cba331306b74ec69ab9",
+      "actionUrl": "https://github.com/follow-light/xiwu/releases/download/v1.2.0/xiwu-1.2.0-44.apk"
     },
     {
       "platform": "ios",
