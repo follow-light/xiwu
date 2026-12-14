@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "date": "2026-12-07",
+  "notes": "### 修复\n- **纪念日** 可以选以后的日子，倒数还有几天（比如过年）\n- 编辑时改了保质期、天数、生产日期，保存后到期日跟着变\n- 旧版本存错的「365 个月」自动改回 365 天\n- 打开编辑再保存，到期日不会再漂几天\n- 日期滚轮不会再滚过去又弹回来\n### 改进\n- 牙刷头这类可以改「上次换」是哪天",
+  "channels": {
+    "official": {
+      "build": 39,
+      "version": "1.1.9",
+      "minSupported": 31,
+      "apk": {
+        "url": "https://github.com/follow-light/xiwu/releases/download/v1.1.9/xiwu-1.1.9-39.apk"
+      }
+    }
+  }
+}

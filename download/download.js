@@ -34,6 +34,7 @@
         if (a.status === 'available' && a.actionUrl) {
           link.href = a.actionUrl;
           link.removeAttribute('aria-disabled');
+          link.removeAttribute('tabindex');
         }
       }
       if (i) {
@@ -44,11 +45,18 @@
           link.href = i.actionUrl;
           link.textContent = '去 App Store';
           link.removeAttribute('aria-disabled');
+          link.removeAttribute('tabindex');
           $('#optIos').classList.remove('coming');
         }
       }
     })
     .catch(() => {
-      // 清单读不到：保持占位，按钮保持不可点，避免下到错的版本
+      // 清单读不到：按钮保持不可点（避免下到错的版本），但要告诉人怎么办
+      const tip = document.createElement('p');
+      tip.className = 'lead muted';
+      tip.style.textAlign = 'center';
+      tip.setAttribute('role', 'status');
+      tip.textContent = '暂时拿不到版本信息，刷新一下再试；还不行就发邮件到 freshcycle@163.com。';
+      $('.opts').before(tip);
     });
 })();

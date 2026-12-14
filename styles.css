@@ -110,6 +110,7 @@ section{padding:clamp(64px,9vw,120px) var(--pad)}
 .say .box{max-width:720px;margin:44px auto 0;padding:10px;display:flex;align-items:center;gap:10px}
 .say .box .mic{width:52px;height:52px;border-radius:50%;background:var(--tint);color:#fff;display:grid;place-items:center;flex:none;transition:background .5s}
 .say .box input{flex:1;min-width:0;height:52px;border:0;background:none;outline:none;font-size:18px}
+.say .box:focus-within{outline:2px solid var(--tint);outline-offset:3px}
 .say .box input::placeholder{color:var(--faint)}
 .say .chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
 .say .chips button{height:34px;padding:0 14px;border-radius:17px;background:var(--soft);font-size:14px;color:var(--muted)}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://follow-light.github.io/xiwu/sitemap.xml
+Sitemap: https://www.xiwuapp.cn/sitemap.xml

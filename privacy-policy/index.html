@@ -8,9 +8,11 @@
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="惜物 Thingful">
-<meta property="og:title" content="惜物 · 帮助与支持">
+<meta property="og:title" content="惜物隐私政策">
 <meta property="og:description" content="惜物如何处理你的信息：记录只在你的手机里，不用注册。">
-<meta property="og:image" content="https://follow-light.github.io/xiwu/assets/icons/oat.png">
+<meta property="og:image" content="https://www.xiwuapp.cn/assets/icons/oat.png">
+<meta property="og:url" content="https://www.xiwuapp.cn/privacy-policy/">
+<link rel="canonical" href="https://www.xiwuapp.cn/privacy-policy/">
 <meta name="theme-color" content="#FFFBF7">
 <link rel="icon" href="../assets/icons/oat.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/oat.png">
@@ -34,7 +36,7 @@
   <section class="sup policy">
     <div class="wrap">
       <h1 class="h">隐私政策</h1>
-      <p class="lead muted" style="text-align:center;margin-top:12px">更新日期：2026年12月6日</p>
+      <p class="lead muted" style="text-align:center;margin-top:12px">更新日期：2026年12月13日</p>
       <article class="doc">
         <p>惜物（Thingful，以下简称「我们」）是一个记录家里东西到期时间的工具。我们的原则是：你记的东西只存在你的手机里；不需要注册账号；没有广告，也不做使用统计。本政策说明惜物会用到哪些权限、在哪几种情况下会联网、联网时发送什么。</p>
 
@@ -57,11 +59,9 @@
         <h2>三、惜物在哪几种情况下联网</h2>
         <p>除下面列出的情况外，惜物不联网，断网也能正常使用。</p>
         <ol>
-          <li><b>安卓版激活 Plus</b>（只在你输入激活码时）：发送激活码、本机标识的不可逆加密值（由安卓设备标识加盐后做 SHA-256 计算得到，无法反推出原始标识）、手机型号、App 版本到 <code>api.freshcycleapp.cn</code>。服务器保存激活码的加密值、本机标识的加密值、手机型号和激活时间，用来限制每个激活码最多 3 台设备，并在你查看「已激活的设备」时显示型号。</li>
-          <li><b>安卓版复查授权</b>：已激活的设备大约每 30 天联网确认一次激活码是否仍然有效，只发送服务器签发的授权凭证（其中包含上述两个加密值）。</li>
-          <li><b>安卓官网版检查更新</b>：每天最多一次读取 <code>api.freshcycleapp.cn/app/latest.json</code>，不发送任何你的信息。</li>
+          <li><b>安卓官网版检查更新</b>：每天最多一次读取 <code>www.xiwuapp.cn/app/latest.json</code>（旧版本读 <code>api.freshcycleapp.cn/app/latest.json</code>），不发送任何你的信息。</li>
         </ol>
-        <p>为了安全和排查故障，服务器会短期记录访问日志（访问时间、IP 地址和请求的地址）。激活相关的记录中只保存 IP 地址的加密值，用于发现同一激活码被大量设备尝试使用等滥用情况。</p>
+        <p>检查更新时，服务器会短期记录访问日志（访问时间、IP 地址和请求的地址），用于安全和排查故障。安卓版输入激活码解锁 Plus 是在手机上离线校验的，不联网，不发送任何信息。</p>
 
         <h2>四、购买</h2>
         <ul>
@@ -81,7 +81,6 @@
         <ul>
           <li>查看与导出：「我的 › 备份与导出」。</li>
           <li>删除记录：在 App 内删除物品，或删除 App。</li>
-          <li>删除激活记录：在「惜物 Plus › 已激活的设备」中移除设备；需要删除某个激活码的全部记录，请发邮件联系我们。</li>
         </ul>
 
         <h2>七、联系我们</h2>

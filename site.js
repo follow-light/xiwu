@@ -73,7 +73,7 @@
 
   // 导航高亮当前页
   const page = /\/download\/?$/.test(location.pathname) ? 'download' : /\/support\/?$/.test(location.pathname) ? 'support' : 'home';
-  $$('.top nav a').forEach((a) => a.dataset.page === page && !a.classList.contains('btn') && a.setAttribute('aria-current', 'page'));
+  $$('.top nav a').forEach((a) => a.dataset.page === page && a.setAttribute('aria-current', 'page'));
 
   window.Xiwu = { SKINS, $, $$, root, iconSrc, mascot, applySkin, onSkin: (fn) => listeners.push(fn), current: () => saved };
   document.addEventListener('DOMContentLoaded', () => {

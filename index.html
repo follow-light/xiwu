@@ -10,7 +10,9 @@
 <meta property="og:site_name" content="惜物 Thingful">
 <meta property="og:title" content="惜物 Thingful · 家里的东西，到日子提醒你">
 <meta property="og:description" content="家里的东西，到日子提醒你。不用注册，记录只在你的手机里。iPhone 和安卓都能用。">
-<meta property="og:image" content="https://follow-light.github.io/xiwu/assets/icons/oat.png">
+<meta property="og:image" content="https://www.xiwuapp.cn/assets/icons/oat.png">
+<meta property="og:url" content="https://www.xiwuapp.cn/">
+<link rel="canonical" href="https://www.xiwuapp.cn/">
 <meta name="theme-color" content="#FFFBF7">
 <link rel="icon" href="./assets/icons/oat.png" type="image/png">
 <link rel="apple-touch-icon" href="./assets/icons/oat.png">
@@ -51,7 +53,7 @@
         </div>
       </div>
 
-      <div class="phone" aria-label="可以点的演示">
+      <div class="phone" role="group" aria-label="可以点的演示">
         <div class="screen">
           <div class="island"></div>
           <div class="head">
@@ -80,14 +82,14 @@
       <h2 class="h reveal">说一句，<em>就记好了</em>。</h2>
       <div class="box glass reveal">
         <span class="mic"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span>
-        <input id="sayInput" placeholder="买了两盒牛奶，酸奶下周三过期" autocomplete="off" enterkeyhint="done">
+        <input id="sayInput" aria-label="说一句，试试记东西" placeholder="买了两盒牛奶，酸奶下周三过期" autocomplete="off" enterkeyhint="done">
       </div>
       <div class="chips reveal">
         <button data-say="买了两盒牛奶、一盒鸡蛋，还有吐司">买了两盒牛奶、一盒鸡蛋，还有吐司</button>
         <button data-say="布洛芬 2028年2月到期，牙刷头 3天后该换">布洛芬 2028年2月到期，牙刷头 3天后该换</button>
       </div>
       <div class="cards" id="cards" aria-live="polite"></div>
-      <div class="ways reveal" aria-label="四种记法">
+      <div class="ways reveal" role="group" aria-label="四种记法">
         <div><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i>拍日期</div>
         <div><i><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></i>说一句</div>
         <div><i><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></i>好几件</div>
@@ -164,7 +166,7 @@
       </div>
       <div class="how">
         <div><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.5 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.5z"/></svg><b>iPhone</b><span>App 内购买，换手机恢复购买</span></div>
-        <div><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.7 3a10.4 10.4 0 00-9.8 0l-1.7-3a.4.4 0 10-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7.5 14.2a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg><b>安卓</b><span>在<a href="https://afdian.com/a/thingful" style="color:var(--tint)">爱发电</a>买激活码，一个码 3 台设备</span></div>
+        <div><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.7 3a10.4 10.4 0 00-9.8 0l-1.7-3a.4.4 0 10-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7.5 14.2a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg><b>安卓</b><span>在<a href="https://afdian.com/a/thingful" style="color:var(--tint)">爱发电</a>买激活码，输入就解锁</span></div>
       </div>
     </div>
   </section>
