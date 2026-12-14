@@ -230,6 +230,9 @@ details.hash code{display:block;margin-top:8px;padding:10px 12px;border-radius:1
 /* ---------- 支持页 ---------- */
 .sup{padding-top:clamp(40px,7vw,88px)}
 .sup .mail{display:flex;justify-content:center;margin-top:28px}
+.sup .qq{margin:24px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sup .qq img{width:180px;height:180px;border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
+.sup .qq figcaption{font-size:14px;color:var(--muted)}
 .faq{max-width:760px;margin:44px auto 0;border-radius:28px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
 .faq details{padding:0 22px}
 .faq details+details{box-shadow:inset 0 .5px 0 var(--line)}
