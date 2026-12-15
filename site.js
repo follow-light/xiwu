@@ -76,27 +76,44 @@
   $$('.top nav a').forEach((a) => a.dataset.page === page && a.setAttribute('aria-current', 'page'));
 
   // 统计：只记「哪天、哪个页面、几次」，不记 IP、不用 Cookie、不给访客编号（服务端见 xiwu-server worker/src/stats.ts）。
-  // 「今天第一次来」用本机记的日期判断，只在当天第一次打开时带上设备和来源域名。
+  // 「今天第一次来」「头一回来」「今天第一次点」都只看本机浏览器里记的标记，服务端不认人。
   const live = /(^|\.)xiwuapp\.cn$/.test(location.hostname);
   function track(data) {
     if (!live || !navigator.sendBeacon) return;
     try { navigator.sendBeacon('https://api.xiwuapp.cn/hit', JSON.stringify(data)); } catch (_) { /* 统计失败不影响页面 */ }
   }
+  const today = new Date().toDateString();
   function trackView() {
-    const today = new Date().toDateString();
-    let first = true;
-    try { first = localStorage.getItem('xiwu.seen') !== today; localStorage.setItem('xiwu.seen', today); } catch (_) { /* 无痕模式：每次都算新访客 */ }
+    let first = true, fresh = true;
+    try {
+      const seen = localStorage.getItem('xiwu.seen');
+      first = seen !== today;
+      fresh = !seen && !localStorage.getItem('xiwu.visited'); // 这个浏览器头一回来
+      localStorage.setItem('xiwu.seen', today);
+      localStorage.setItem('xiwu.visited', '1');
+    } catch (_) { /* 无痕模式：每次都算新访客 */ }
     let ref = '';
     try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) { /* 忽略 */ }
-    track({ p: location.pathname, u: first, r: ref });
+    track({ p: location.pathname, u: first, n: fresh, r: ref });
+  }
+  // 点击：每次都报次数；这个人今天第一次点这个按钮时带 u，用来算人数
+  function trackClick(e) {
+    let first = true;
+    try {
+      const c = JSON.parse(localStorage.getItem('xiwu.clicked') || '{}');
+      const keys = c.day === today ? c.keys || [] : [];
+      first = !keys.includes(e);
+      if (first) localStorage.setItem('xiwu.clicked', JSON.stringify({ day: today, keys: [...keys, e] }));
+    } catch (_) { /* 忽略 */ }
+    track({ e, u: first });
   }
   // 去爱发电买 Plus 的点击（任何页面上的爱发电链接）
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="afdian.com"]');
-    if (a) track({ e: 'afdian' });
+    if (a) trackClick('afdian');
   });
 
-  window.Xiwu = { SKINS, $, $$, root, iconSrc, mascot, applySkin, onSkin: (fn) => listeners.push(fn), current: () => saved, track };
+  window.Xiwu = { SKINS, $, $$, root, iconSrc, mascot, applySkin, onSkin: (fn) => listeners.push(fn), current: () => saved, track, trackClick };
   document.addEventListener('DOMContentLoaded', () => {
     applySkin(saved);
     observe();
