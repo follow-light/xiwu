@@ -33,6 +33,7 @@
         const link = $('#apkLink');
         if (a.status === 'available' && a.actionUrl) {
           link.href = a.actionUrl;
+          link.addEventListener('click', () => window.Xiwu.track({ e: `apk:${a.version}` }));
           link.removeAttribute('aria-disabled');
           link.removeAttribute('tabindex');
         }

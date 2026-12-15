@@ -75,9 +75,31 @@
   const page = /\/download\/?$/.test(location.pathname) ? 'download' : /\/support\/?$/.test(location.pathname) ? 'support' : 'home';
   $$('.top nav a').forEach((a) => a.dataset.page === page && a.setAttribute('aria-current', 'page'));
 
-  window.Xiwu = { SKINS, $, $$, root, iconSrc, mascot, applySkin, onSkin: (fn) => listeners.push(fn), current: () => saved };
+  // 统计：只记「哪天、哪个页面、几次」，不记 IP、不用 Cookie、不给访客编号（服务端见 xiwu-server worker/src/stats.ts）。
+  // 「今天第一次来」用本机记的日期判断，只在当天第一次打开时带上设备和来源域名。
+  const live = /(^|\.)xiwuapp\.cn$/.test(location.hostname);
+  function track(data) {
+    if (!live || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon('https://api.xiwuapp.cn/hit', JSON.stringify(data)); } catch (_) { /* 统计失败不影响页面 */ }
+  }
+  function trackView() {
+    const today = new Date().toDateString();
+    let first = true;
+    try { first = localStorage.getItem('xiwu.seen') !== today; localStorage.setItem('xiwu.seen', today); } catch (_) { /* 无痕模式：每次都算新访客 */ }
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) { /* 忽略 */ }
+    track({ p: location.pathname, u: first, r: ref });
+  }
+  // 去爱发电买 Plus 的点击（任何页面上的爱发电链接）
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="afdian.com"]');
+    if (a) track({ e: 'afdian' });
+  });
+
+  window.Xiwu = { SKINS, $, $$, root, iconSrc, mascot, applySkin, onSkin: (fn) => listeners.push(fn), current: () => saved, track };
   document.addEventListener('DOMContentLoaded', () => {
     applySkin(saved);
     observe();
+    trackView();
   });
 })();
