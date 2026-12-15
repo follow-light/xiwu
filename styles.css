@@ -263,4 +263,5 @@ footer a:hover{color:var(--ink)}
 .doc ul{list-style:disc} .doc ol{list-style:decimal}
 .doc li{margin:4px 0}
 .doc a{color:var(--tint)}
-.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--soft);padding:1px 6px;border-radius:6px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--soft);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere;word-break:break-all}
+.doc{overflow-wrap:anywhere}
