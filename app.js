@@ -1,4 +1,4 @@
-// 首页四个互动：能打勾的手机、说一句、每天早上一条、八种颜色。
+// 首页互动：能打勾的手机、说一句、每天早上一条、生日纪念日、八种颜色。
 (function () {
   const { $, $$, SKINS, mascot, applySkin, onSkin, current } = window.Xiwu;
   const now = new Date();
@@ -10,12 +10,16 @@
   $('#today').textContent = `${md(now)} 星期${WD[now.getDay()]}`;
   $('#lockDate').textContent = `${md(now)} 星期${WD[now.getDay()]}`;
 
+  // 物品插画：和 App 同一套软 3D 图（docs/design/item-art），只放首页用到的几张
+  const art = (k) => `./assets/art/${k}.webp`;
+  const ART = { 牛奶: 'milk', 鸡蛋: 'egg', 吐司: 'toast', 酸奶: 'yogurt', 牙刷头: 'brush', 布洛芬: 'ibu', 面包: 'bread', 猫粮: 'cat', 隐形眼镜: 'lens' };
+
   // ---------- 1 能打勾的手机 ----------
   const TODO = [
-    { e: '🥛', name: '鲜牛奶', line: '过期 2 天', over: true },
-    { e: '🍞', name: '全麦吐司', line: '今天到期' },
-    { e: '🪥', name: '牙刷头', line: '今天该换' },
-    { e: '💊', name: '布洛芬', line: '30 天后到期' },
+    { a: 'milk', name: '鲜牛奶', line: '过期 2 天', over: true },
+    { a: 'toast', name: '全麦吐司', line: '今天到期' },
+    { a: 'brush', name: '牙刷头', line: '今天该换' },
+    { a: 'ibu', name: '布洛芬', line: '30 天后到期' },
   ];
   let left = TODO.length;
   const heroMood = () => (left === 0 ? 'happy' : TODO.some((t, i) => t.over && !$$('.row')[i]?.classList.contains('done')) ? 'worry' : 'normal');
@@ -27,7 +31,7 @@
   $('#rows').innerHTML = TODO.map((t, i) => `
     <button class="row" data-i="${i}" aria-pressed="false">
       <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
-      <span class="ph" aria-hidden="true">${t.e}</span>
+      <span class="ph" aria-hidden="true"><img src="${art(t.a)}" alt=""></span>
       <span class="t"><b>${t.name}</b><small class="${t.over ? 'over' : ''}">${t.line}</small></span>
     </button>`).join('');
   $$('.row').forEach((el) => el.addEventListener('click', () => {
@@ -67,11 +71,12 @@
     }
     return out.slice(0, 6);
   }
+  const pic = (name) => { const k = Object.entries(ART).find(([w]) => name.includes(w)); return k ? `<img class="pic" src="${art(k[1])}" alt="">` : ''; };
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function drawCards(text) {
     $('#cards').innerHTML = parse(text).map((c, i) => `<div class="card" style="animation-delay:${i * 60}ms">
-      ${c.qty > 1 ? `<span class="q num">×${c.qty}</span>` : ''}<b>${esc(c.name)}</b>
-      <span>${c.due ? `${dayText(c.due)}${c.cycle ? '该换' : '到期'}` : '选个日期'}</span></div>`).join('');
+      ${pic(c.name)}<div>${c.qty > 1 ? `<span class="q num">×${c.qty}</span>` : ''}<b>${esc(c.name)}</b>
+      <span>${c.due ? `${dayText(c.due)}${c.cycle ? '该换' : '到期'}` : '选个日期'}</span></div></div>`).join('');
   }
   const sayInput = $('#sayInput');
   let sayTimer;
@@ -98,6 +103,16 @@
   }).join('');
   $$('#strip button').forEach((b) => b.addEventListener('click', () => drawDay(+b.dataset.k)));
   drawDay(0);
+
+  // ---------- 4 生日纪念日：日期跟着今天走，永远是「还有几天」 ----------
+  const DAYS = [
+    { a: 'cake', name: '妈妈生日', sub: (d) => `${md(d)} · 58 岁`, n: 2 },
+    { a: 'exam', name: '考研', sub: (d) => `倒数日 · ${md(d)}`, n: 10 },
+    { a: 'cake', name: '外婆生日', sub: () => '农历 · 80 岁', n: 23 },
+    { a: 'gift', name: '结婚纪念日', sub: (d) => `${md(d)} · 满 3 年`, n: 26 },
+  ];
+  $('#annivList').innerHTML = DAYS.map((x) => `<div class="ar"><img src="${art(x.a)}" alt=""><span class="t"><b>${x.name}</b><small>${x.sub(addDays(now, x.n))}</small></span><span class="n"><small>还有</small><b class="num">${x.n}</b><small>天</small></span></div>`).join('')
+    + `<div class="ar"><img src="${art('vitc')}" alt=""><span class="t"><b>维生素 D</b><small>每天 08:00</small></span><span class="n"><small>按时吃</small></span></div>`;
 
   // ---------- 5 八种颜色：整页换主色，图标跟着换，选择记在本机 ----------
   $('#dots').innerHTML = SKINS.map((s) => `<button class="dot" data-k="${s.key}" aria-label="${s.name}" aria-pressed="false"><span style="background:linear-gradient(135deg,${s.sw[0]} 50%,${s.sw[1]} 50%)"></span></button>`).join('');
