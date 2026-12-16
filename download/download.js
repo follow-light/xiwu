@@ -1,7 +1,7 @@
 // 下载页：认出访问设备，把对应的卡片放第一并标「你的手机」；版本、大小、校验值来自 ../downloads.json。
 (function () {
   const { $, $$ } = window.Xiwu;
-  const os = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'desktop';
+  const os = window.Xiwu.os;
 
   [['android', '#optAndroid'], ['ios', '#optIos']].forEach(([k, sel]) => {
     const el = $(sel), mine = k === os;
@@ -10,6 +10,29 @@
   });
   $('.opts').prepend(os === 'ios' ? $('#optIos') : $('#optAndroid'));
   $('.scan').style.display = os === 'desktop' ? '' : 'none';
+  // 手机上只留这台手机能用的那张卡片；想看另一个系统的点「其他设备」
+  const other = os === 'ios' ? $('#optAndroid') : os === 'android' ? $('#optIos') : null;
+  if (other || os === 'harmony') {
+    $('.opts').classList.add('one');
+    if (other) other.hidden = true;
+    if (os === 'harmony') {
+      $('#optAndroid').hidden = $('#optIos').hidden = true;
+      const p = document.createElement('p');
+      p.className = 'lead';
+      p.textContent = '华为鸿蒙 NEXT（5.0 及以上）不能安装安卓安装包，惜物暂时还不支持。';
+      $('.opts').before(p);
+    }
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-os';
+    more.textContent = '其他设备';
+    more.addEventListener('click', () => {
+      $$('.opt').forEach((el) => (el.hidden = false));
+      $('.opts').classList.remove('one');
+      more.hidden = true;
+    });
+    $('.opts').after(more);
+  }
 
   const ver = (v) => String(v || '').split('+')[0] || '—';
   const mb = (n) => (n ? `${Math.round(n / 1048576)} MB` : '—');

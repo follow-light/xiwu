@@ -113,7 +113,12 @@
     if (a) trackClick('afdian');
   });
 
-  window.Xiwu = { SKINS, $, $$, root, iconSrc, mascot, applySkin, onSkin: (fn) => listeners.push(fn), current: () => saved, track, trackClick };
+  // 访问设备：iPadOS 的 Safari 自称 Macintosh，靠触屏认出来；鸿蒙 NEXT（5.0+）不能装安卓安装包，单独认
+  const ua = navigator.userAgent;
+  const os = /OpenHarmony|ArkWeb/.test(ua) ? 'harmony'
+    : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
+    : /Android/.test(ua) ? 'android' : 'desktop';
+  window.Xiwu = { SKINS, $, $$, root, iconSrc, mascot, applySkin, onSkin: (fn) => listeners.push(fn), current: () => saved, track, trackClick, os };
   document.addEventListener('DOMContentLoaded', () => {
     applySkin(saved);
     observe();

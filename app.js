@@ -130,18 +130,29 @@
   });
   if (!current()) drawHero();
 
-  // ---------- 首屏按钮：iPhone 上架后自动换成 App Store 为主 ----------
+  // ---------- 首屏按钮：手机上只显示这台手机能用的那个；电脑上两个都显示 ----------
+  const os = window.Xiwu.os;
+  const ctaA = $('#ctaAndroid'), ctaI = $('#ctaIos');
+  if (os === 'ios') ctaA.hidden = true;
+  if (os === 'android') ctaI.hidden = true;
+  if (os === 'harmony') {
+    ctaA.hidden = ctaI.hidden = true;
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = '华为鸿蒙 NEXT（5.0 及以上）暂时还装不了惜物';
+    ctaA.parentNode.append(p);
+  }
   fetch('./downloads.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((m) => {
       const ios = (m?.platforms || []).find((p) => p.platform === 'ios');
       if (!ios || ios.status !== 'available' || !ios.actionUrl) return;
-      const a = $('#ctaIos'), d = $('#ctaAndroid');
-      a.href = ios.actionUrl;
+      ctaI.href = ios.actionUrl;
       $('#ctaIosLabel').textContent = 'App Store';
-      a.className = 'btn';
-      d.className = 'btn ghost';
-      a.parentNode.insertBefore(a, d);
+      if (os === 'android') return;
+      ctaI.className = 'btn';
+      ctaA.className = 'btn ghost';
+      ctaI.parentNode.insertBefore(ctaI, ctaA);
     })
     .catch(() => {});
 })();
