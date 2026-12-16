@@ -1,7 +1,7 @@
 {
   "name": "惜物 Thingful",
   "short_name": "惜物",
-  "description": "家里的东西，到日子提醒你。",
+  "description": "每样东西，都值得被好好用完。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7F1EB",
