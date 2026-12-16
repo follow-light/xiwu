@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "date": "2026-12-15",
-  "notes": "### 新增\n- 物品换上了新插画，卡片更清爽\n- 用完、扔掉的东西自动记进补货单，买到了也能撤销\n- 省钱账本：往月回顾和年度账单，年度账单能生成分享图（Plus）\n- 以后的更新在 App 里直接下载安装，有进度条\n- 有新版本时，「我的」上有红点\n- 帮助与反馈里点「加入 QQ 群」直接打开 QQ；没装 QQ 打开官方加群页\n### 改动\n- 中号、锁屏和倒数日小组件需要 Plus\n- 「关于」里的隐私政策、用户协议可以直接打开",
+  "date": "2026-12-16",
+  "notes": "### 改动\n- 安装包从 74 MB 减小到 44 MB，下载更快\n### 1.3.0 新增\n- 物品换上了新插画，卡片更清爽\n- 用完、扔掉的东西自动记进补货单，买到了也能撤销\n- 省钱账本：往月回顾和年度账单，年度账单能生成分享图（Plus）\n- 帮助与反馈里点「加入 QQ 群」直接打开 QQ\n- 中号、锁屏和倒数日小组件需要 Plus",
   "channels": {
     "official": {
-      "build": 54,
-      "version": "1.3.0",
+      "build": 55,
+      "version": "1.3.1",
       "minSupported": 31,
       "apk": {
-        "url": "https://github.com/follow-light/xiwu/releases/download/v1.3.0-54/xiwu-1.3.0-54.apk",
-        "sha256": "c966c90262659f5e968f9d51b9363e3d376fe6e96c1d3e7df6c0ad936286a32f",
-        "size": 73831957
+        "url": "https://github.com/follow-light/xiwu/releases/download/v1.3.1-55/xiwu-1.3.1-55.apk",
+        "sha256": "e3619ac940c0cfc7de5265a55149796a20ee4b9ad081bbe154bb0da19e67a419",
+        "size": 44094166
       }
     }
   }
