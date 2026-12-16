@@ -17,9 +17,9 @@
 <link rel="icon" href="../assets/icons/oat.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/oat.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../styles.css?v=20261216a">
-<script src="../site.js?v=20261216a" defer></script>
-<script src="../download/download.js?v=20261216a" defer></script>
+<link rel="stylesheet" href="../styles.css?v=20261216b">
+<script src="../site.js?v=20261216b" defer></script>
+<script src="../download/download.js?v=20261216b" defer></script>
 </head>
 <body>
 
@@ -35,53 +35,43 @@
 <main id="download">
   <section class="dl">
     <div class="wrap">
-      <h1 class="h">下载<em>惜物</em></h1>
-      <p class="lead">不用注册，打开就能用。</p>
-      <div class="opts">
-        <div class="opt" id="optAndroid">
-          <span class="badge" hidden>你的手机</span>
-          <div class="os"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.7 3a10.4 10.4 0 00-9.8 0l-1.7-3a.4.4 0 10-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7.5 14.2a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg>安卓</div>
-          <dl>
-            <dt>版本</dt><dd class="num" data-f="android.version">—</dd>
-            <dt>大小</dt><dd class="num" data-f="android.size">—</dd>
-            <dt>系统</dt><dd data-f="android.minimumSystem">Android 9 及以上</dd>
-            <dt>更新</dt><dd data-f="android.updated">—</dd>
-            <dt>不支持</dt><dd>华为鸿蒙 NEXT（5.0 及以上）</dd>
-          </dl>
-          <a class="btn tint" id="apkLink" aria-disabled="true" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下载安装包
-          </a>
-          <ol class="steps">
-            <li>下载完点开安装包</li>
-            <li>提示「未知来源」时选允许</li>
-            <li>装好打开，旧版直接覆盖，记录都在</li>
-          </ol>
-          <details class="hash"><summary>SHA-256 校验值</summary><code data-f="android.sha256">—</code></details>
-        </div>
+      <div class="dl-hero">
+        <img class="dl-icon" data-skin-icon src="../assets/icons/oat.png" alt="惜物图标" width="112" height="112">
+        <h1 class="h">惜物</h1>
+        <p class="lead">不用注册，打开就能用。</p>
+      </div>
 
-        <div class="opt coming" id="optIos">
-          <span class="badge" hidden>你的手机</span>
-          <div class="os"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.5 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.5z"/></svg>iPhone</div>
-          <dl>
-            <dt>版本</dt><dd class="num" data-f="ios.version">—</dd>
-            <dt>系统</dt><dd data-f="ios.minimumSystem">iOS 15 及以上</dd>
-            <dt>渠道</dt><dd>App Store</dd>
-            <dt>不支持</dt><dd>中国大陆 App Store（暂未上架）</dd>
-          </dl>
-          <a class="btn" id="iosLink" aria-disabled="true" tabindex="-1">即将上架</a>
-          <ol class="steps">
-            <li>在 App Store 搜「惜物」</li>
-            <li>买过 Plus 的，点「恢复购买」</li>
-          </ol>
+      <div class="dl-get">
+        <div class="dl-opt" id="optAndroid">
+          <a class="btn tint dl-btn" id="apkLink" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.7 3a10.4 10.4 0 00-9.8 0l-1.7-3a.4.4 0 10-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7.5 14.2a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg><span class="sub">下载安卓版<small class="num" data-f="android.line">读取版本中…</small></span></a>
+          <p class="dl-req"><span data-f="android.minimumSystem">Android 9 及以上</span> · 鸿蒙 NEXT 暂不支持</p>
+        </div>
+        <div class="dl-opt" id="optIos">
+          <a class="btn dl-btn" id="iosLink" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.5 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.5z"/></svg><span class="sub">App Store<small class="num" data-f="ios.line">读取版本中…</small></span></a>
+          <p class="dl-req"><span data-f="ios.minimumSystem">iOS 15.5 及以上</span> · 中国大陆暂未上架</p>
         </div>
       </div>
 
-      <div class="scan glass">
-        <div class="qr"><img src="../assets/qr-download.svg" alt="下载页二维码" width="80" height="80"></div>
-        <div><b>用手机扫一下</b><span>www.xiwuapp.cn/download</span></div>
+      <p class="dl-note" id="harmonyTip" hidden>华为鸿蒙 NEXT（5.0 及以上）不能安装安卓安装包，惜物暂时还不支持。</p>
+
+      <div class="dl-scan glass">
+        <img src="../assets/qr-download.svg" alt="下载页二维码" width="132" height="132">
+        <div><b>用手机扫一下</b><span>打开后自动给出适合这台手机的版本</span></div>
       </div>
-      <div class="notes">
-        <span>安卓 Plus 激活码在 <a href="https://afdian.com/a/thingful" style="color:var(--tint)">爱发电</a> 购买，和 iPhone 分开</span>
+
+      <div class="dl-how" id="howAndroid">
+        <h2>安卓怎么装</h2>
+        <ol class="steps">
+          <li>下载完点开安装包</li>
+          <li>提示未知来源，选允许</li>
+          <li>旧版直接覆盖，记录都在</li>
+        </ol>
+      </div>
+
+      <div class="dl-fine">
+        <button type="button" class="more-os" id="moreOs" hidden>其他设备</button>
+        <span>安卓 Plus 激活码在 <a href="https://afdian.com/a/thingful">爱发电</a> 购买；iPhone 在 App 里购买，换手机点「恢复购买」</span>
+        <details class="hash"><summary>安卓安装包 SHA-256</summary><code data-f="android.sha256">—</code></details>
       </div>
     </div>
   </section>
