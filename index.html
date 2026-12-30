@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>惜物 Thingful · 每样东西，都值得被好好用完</title>
-<meta name="description" content="每样东西，都值得被好好用完。到日子，惜物轻轻提醒你。不用注册，记录只在你的手机里。iPhone 和安卓都能用。">
+<title>惜物 Thingful · 每样东西，都值得好好用完</title>
+<meta name="description" content="每样东西，都值得好好用完。到日子，惜物轻轻提醒你。不用注册，记录只在你的手机里。iPhone 和安卓都能用。">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="惜物 Thingful">
-<meta property="og:title" content="惜物 Thingful · 每样东西，都值得被好好用完">
-<meta property="og:description" content="每样东西，都值得被好好用完。到日子，惜物轻轻提醒你。不用注册，记录只在你的手机里。iPhone 和安卓都能用。">
+<meta property="og:title" content="惜物 Thingful · 每样东西，都值得好好用完">
+<meta property="og:description" content="每样东西，都值得好好用完。到日子，惜物轻轻提醒你。不用注册，记录只在你的手机里。iPhone 和安卓都能用。">
 <meta property="og:image" content="https://www.xiwuapp.cn/assets/icons/oat.png">
 <meta property="og:url" content="https://www.xiwuapp.cn/">
 <link rel="canonical" href="https://www.xiwuapp.cn/">
@@ -17,16 +17,17 @@
 <link rel="icon" href="./assets/icons/oat.png" type="image/png">
 <link rel="apple-touch-icon" href="./assets/icons/oat.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./styles.css?v=20261216b">
-<script src="./site.js?v=20261216b" defer></script>
-<script src="./app.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="./styles.css?v=20261230a">
+<script src="./site.js?v=20261230a" defer></script>
+<script src="./app.js?v=20261230a" defer></script>
 </head>
 <body>
 
 <header class="top">
   <a class="logo" href="./"><img id="logoIcon" src="./assets/icons/oat.png" alt=""><span>惜物</span><small>Thingful</small></a>
   <nav>
-    <a href="./" class="hide-sm" data-page="home">首页</a>
+    <a href="#say" class="hide-sm">试着记一笔</a>
+    <a href="#get" class="hide-sm">免费与 Plus</a>
     <a href="./support/" data-page="support">支持</a>
     <a class="btn sm tint" href="./download/" data-page="download">下载</a>
   </nav>
@@ -36,16 +37,16 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>每样东西，<br>都值得被<em>好好用完</em></h1>
-        <p class="tag">到日子，惜物轻轻提醒你</p>
+        <h1>每样东西，<br>都值得<em>好好用完</em></h1>
+        <p class="tag">牛奶哪天到期，牙刷头什么时候换？<br>拍下包装日期，或说一句，惜物到时提醒你。</p>
         <div class="cta">
           <a class="btn tint" id="ctaAndroid" href="./download/">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.7 3a10.4 10.4 0 00-9.8 0l-1.7-3a.4.4 0 10-.7.4l1.7 3A9.6 9.6 0 002 17h20a9.6 9.6 0 00-4.4-7.5zM7.5 14.2a1 1 0 110-2 1 1 0 010 2zm9 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
-            <span class="sub"><small>安卓</small>下载安装包</span>
+            <span class="sub"><small id="ctaAndroidVersion">Android</small>下载安卓版</span>
           </a>
           <a class="btn ghost" id="ctaIos" href="./download/">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.5 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.3zM13.9 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.5z"/></svg>
-            <span class="sub"><small>iPhone</small><span id="ctaIosLabel">即将上架</span></span>
+            <span class="sub"><small id="ctaIosVersion">iPhone</small><span id="ctaIosLabel">查看下载</span></span>
           </a>
         </div>
         <div class="meta">
@@ -54,26 +55,33 @@
         </div>
       </div>
 
-      <div class="phone" role="group" aria-label="可以点的演示">
+      <div class="preview">
+      <div class="phone" role="group" aria-label="惜物今天页演示，可以勾选物品">
         <div class="screen">
           <div class="island"></div>
           <div class="head">
-            <div><small id="today"></small><b>今天</b></div>
+            <div><b>今天</b><small id="today"></small></div>
             <div id="mascotHero" style="width:52px;height:52px"></div>
           </div>
           <div class="sum">
-            <div class="big num"><span id="left">4</span><small>件要处理</small></div>
-            <svg class="ring" viewBox="0 0 64 64"><circle class="bgc" cx="32" cy="32" r="26"/><circle class="fg" id="ringFg" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/></svg>
+            <div class="big num" aria-live="polite"><span id="left">3</span><small id="todoLabel">件要处理</small></div>
+            <svg class="ring" aria-hidden="true" viewBox="0 0 64 64"><circle class="bgc" cx="32" cy="32" r="26"/><circle class="fg" id="ringFg" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/><text id="ringText" x="32" y="37" text-anchor="middle">0/3</text></svg>
           </div>
           <div class="rows" id="rows"></div>
-          <div class="tabbar glass">
+          <div class="demo-date">
+            <span>倒计时</span>
+            <div><img src="./assets/art/cake.webp" width="38" height="38" alt=""><b>妈妈生日</b><span>还有 <strong>2</strong> 天</span></div>
+          </div>
+          <div class="tabbar glass" aria-hidden="true">
             <svg class="ic on" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
-            <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
-            <span class="plus">+</span>
             <svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 10.5a2 2 0 01-2 1.5h-7a2 2 0 01-2-1.5z"/><path d="M9 7a3 3 0 016 0"/></svg>
+            <span class="plus">+</span>
+            <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
             <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
           </div>
         </div>
+      </div>
+      <p class="demo-tip" id="demoTip">点一下物品，试试勾掉今天的待办</p>
       </div>
     </div>
   </section>
@@ -81,20 +89,21 @@
   <section class="say" id="say">
     <div class="wrap">
       <h2 class="h reveal">说一句，<em>就记好了</em>。</h2>
+      <p class="try-label">输入一句话或选择例句，看看识别结果。到期日请按包装核对，不同版本支持的写法可能有差异。</p>
       <div class="box glass reveal">
         <span class="mic"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span>
-        <input id="sayInput" aria-label="说一句，试试记东西" placeholder="买了两盒牛奶，酸奶下周三过期" autocomplete="off" enterkeyhint="done">
+        <input id="sayInput" aria-label="输入一句话试试记东西" placeholder="买了两盒牛奶，酸奶下周三过期" autocomplete="off" enterkeyhint="done">
       </div>
       <div class="chips reveal">
         <button data-say="买了两盒牛奶、一盒鸡蛋，还有吐司">买了两盒牛奶、一盒鸡蛋，还有吐司</button>
-        <button data-say="布洛芬 2028年2月到期，牙刷头 3天后该换">布洛芬 2028年2月到期，牙刷头 3天后该换</button>
+        <button data-say="两盒牛奶明天到期，一盒牛奶下周三到期">两盒牛奶明天到期，一盒牛奶下周三到期</button>
       </div>
       <div class="cards" id="cards" aria-live="polite"></div>
       <div class="ways reveal" role="group" aria-label="四种记法">
         <div><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i>拍日期</div>
         <div><i><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></i>说一句</div>
         <div><i><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></i>好几件</div>
-        <div><i><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>拍小票</div>
+        <div><i><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>拍小票<small>Plus</small></div>
       </div>
     </div>
   </section>
@@ -104,7 +113,7 @@
       <h2 class="h reveal">家里有什么，<em>一眼看清</em>。</h2>
       <div class="wall">
         <div class="it reveal"><img src="./assets/art/milk.webp" alt="" loading="lazy"><div><b>鲜牛奶</b><small>冰箱</small><p class="s now"><em>今天</em>到期</p></div></div>
-        <div class="it reveal"><img src="./assets/art/toast.webp" alt="" loading="lazy"><div><b>全麦吐司</b><small>橱柜</small><p class="s now"><em>今天</em>到期</p></div></div>
+        <div class="it reveal"><img src="./assets/art/toast.webp" alt="" loading="lazy"><div><b>全麦吐司</b><small>橱柜</small><p class="s over">已过期<em>1</em>天</p></div></div>
         <div class="it reveal"><img src="./assets/art/egg.webp" alt="" loading="lazy"><div><b>鸡蛋</b><small>冰箱</small><p class="s">还剩<em>2</em>天</p></div></div>
         <div class="it reveal"><img src="./assets/art/lens.webp" alt="" loading="lazy"><div><b>隐形眼镜</b><small>梳妆台</small><p class="s now"><em>今天</em>该换</p></div></div>
         <div class="it reveal"><img src="./assets/art/yogurt.webp" alt="" loading="lazy"><div><b>酸奶</b><small>冰箱</small><p class="s">还剩<em>5</em>天</p></div></div>
@@ -120,7 +129,7 @@
       <div class="lock reveal"><div class="island"></div>
         <div class="date" id="lockDate"></div>
         <div class="clock num">9:00</div>
-        <div class="note" id="note">
+        <div class="note" id="note" aria-live="polite">
           <div class="ap"><img id="noteIcon" data-skin-icon src="./assets/icons/oat.png" alt=""><span>惜物</span><span>现在</span></div>
           <b id="noteTitle"></b>
           <p id="noteBody"></p>
@@ -128,8 +137,8 @@
         <div class="quiet" id="quiet"><div id="mascotQuiet" style="width:56px;height:56px"></div>这天没事</div>
       </div>
       <div>
-        <h2 class="h reveal">每天早上一条，<br><em>没事不打扰</em>。</h2>
-        <div class="strip reveal" id="strip"></div>
+        <h2 class="h reveal">每日一条汇总，<br><em>没事不打扰</em>。</h2>
+        <div class="strip reveal" id="strip" role="group" aria-label="选择日期预览通知"></div>
       </div>
     </div>
   </section>
@@ -173,7 +182,7 @@
           <ul>
             <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>30 件在用</li>
             <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>家底 3 件</li>
-            <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>提醒、小组件、锁屏</li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>提醒和基础小组件</li>
             <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>燕麦、宣纸两种颜色</li>
             <li class="no"><svg class="ic" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>拍小票</li>
           </ul>
@@ -184,7 +193,7 @@
           <ul>
             <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>不限件数</li>
             <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>家底不限件数</li>
-            <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>提醒、小组件、锁屏</li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>提醒和全部小组件</li>
             <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>八种颜色和图标</li>
             <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>拍小票</li>
           </ul>

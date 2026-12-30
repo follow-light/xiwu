@@ -17,8 +17,8 @@
 <link rel="icon" href="../assets/icons/oat.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icons/oat.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../styles.css?v=20261216b">
-<script src="../site.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="../styles.css?v=20261230a">
+<script src="../site.js?v=20261230a" defer></script>
 
 </head>
 <body>
@@ -36,14 +36,32 @@
   <section class="sup">
     <div class="wrap">
       <h1 class="h">需要<em>帮忙</em>？</h1>
-      <div class="mail"><a class="btn ghost" href="mailto:freshcycle@163.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>freshcycle@163.com</a></div>
-      <figure class="qq"><img src="../assets/qq-group.jpg" alt="惜物 QQ 群二维码" width="180" height="180" loading="lazy"><figcaption>QQ 群 1095014744 · 用 QQ 扫码加入</figcaption></figure>
+      <div class="support-body">
+        <div>
+          <div class="faq-search" hidden>
+            <label for="faqQuery">常见问题</label>
+            <input type="search" id="faqQuery" placeholder="搜索备份、提醒、激活码…" autocomplete="off">
+            <p id="faqStatus" role="status"></p>
+            <button type="button" id="faqReset" hidden>显示全部问题</button>
+          </div>
       <div class="faq">
-        <details><summary>换手机，记录怎么带走？</summary><p>旧手机「我的 › 备份与导出 › 存一份备份」，把文件发到新手机，在新手机同一个页面选「从备份恢复」。</p></details>
+        <details><summary>换手机，记录怎么带走？</summary><p>在旧手机的「我的 › 备份与导出」存一份备份。先确认新手机的「从备份恢复」支持对应格式。ZIP 可包含照片，旧 JSON 只有原照片路径。恢复会替换物品、清单和设置。病历、复查及密码本无法随备份迁移，也不会被恢复操作覆盖，请另外保管原件与凭据。核对成功前保留旧手机上的数据。</p></details>
         <details><summary>安卓激活码怎么用？</summary><p>「我的 › 惜物 Plus › 我有激活码」，输入购买后收到的码，激活时需要联网一次。一个码可以用在 2 台手机上，同一台手机重装后再输入不占名额。</p></details>
         <details><summary>换手机了，激活码怎么转过去？</summary><p>旧手机还在：在旧手机「惜物 Plus」里点「换手机：在这台上停用」，再到新手机上填激活码。旧手机不在身边、2 台已经用满：在新手机上填激活码时，选「把最早激活的那台换下来」，每个码 30 天能换一次。激活码在爱发电的订单消息里能找到。</p></details>
-        <details><summary>早上的提醒没收到？</summary><p>先看「我的 › 提醒」是否打开、时间对不对。华为、小米等手机请在系统设置里给惜物打开「自启动」和「允许后台活动」。</p></details>
+        <details><summary>病历怎么保存，复查怎么提醒？</summary><p>在支持此功能的版本中，打开「我的 › 病历管理」，为一次就诊添加 PDF 或图片，点附件右侧的「…」可以设置别名。可按原文件名或别名搜索。填好复查日期与时间后会安排本机通知。除了当天提醒，还可选提前 1、3 或 7 天再提醒一次。在「我的 › 提醒」查看待发安排。病历和复查仅在本机加密保存，不上传。移除附件不影响原件，请在换机或卸载前另存原件。</p></details>
+        <details><summary>密码本的主密码能找回吗？</summary><p>无法找回。账号、密码和备注只在本机加密保存，不跟随物品备份转移。复制密码会使用系统剪贴板，请留意剪贴板历史。请勿向客服提供密码或病历。</p></details>
+        <details><summary>可以建多份清单吗？</summary><p>可以。点首页「我的清单」旁的「全部」，或到「我的 › 清单管理」新建。清单可按名称或物品搜索、置顶或复制。首页优先显示置顶、核对中和最近使用的清单，最多三份。完成一次出发后可以再次使用。</p></details>
+        <details><summary>早上的提醒没收到？</summary><p>在「我的 › 提醒」检查时间和系统通知权限。若有「发送测试通知」，可发送后查看通知中心。预览是预计内容，不能证明已送达。华为、小米等手机请在系统设置里给惜物打开「自启动」和「允许后台活动」。</p></details>
+        <details><summary>怎么避免重复导入？</summary><p>先核对名称、位置和到期日。若预览中有「跳过疑似重复」选项，相同的行默认跳过。不同批次请核对日期后再导入。没有此选项时请先整理原表格。</p></details>
+        <details><summary>本机记录没有读出来怎么办？</summary><p>请保留应用和原始备份，暂时不要卸载或清除数据。重新打开后仍看不到记录，请通过下方邮箱联系支持，说明手机型号和应用版本。无需发送个人记录或激活码。</p></details>
         <details><summary>iPhone 和安卓要分开买吗？</summary><p>是的。iPhone 在 App 里购买，跟着 Apple ID 走；安卓用激活码。</p></details>
+      </div>
+        </div>
+        <aside class="contact">
+          <h2>联系我们</h2>
+      <div class="mail"><a class="btn ghost" href="mailto:freshcycle@163.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>freshcycle@163.com</a></div>
+      <figure class="qq"><img src="../assets/qq-group.jpg" alt="惜物 QQ 群二维码" width="180" height="180" loading="lazy"><figcaption>QQ 群 1095014744 · 用 QQ 扫码加入</figcaption></figure>
+        </aside>
       </div>
     </div>
   </section>

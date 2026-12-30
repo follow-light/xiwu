@@ -1,4 +1,4 @@
-// 惜物官网三页共用：配色（和 App 的 kSkins 一致，选择记在本机）、小鲜、进场动画、导航高亮。
+// 惜物官网各页共用：配色（和 App 的 kSkins 一致，选择记在本机）、小鲜、进场动画、导航高亮。
 (function () {
   const SKINS = [
     { key: 'oat', name: '燕麦', bg: '#F7F1EB', tint: '#B05E3F', dark: '#CF8F78', sw: ['#E9D7C5', '#B86242'] },
@@ -69,11 +69,66 @@
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.15 })
     : null;
+  if (io) document.documentElement.classList.add('js');
   const observe = () => $$('.reveal:not(.in)').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
 
   // 导航高亮当前页
-  const page = /\/download\/?$/.test(location.pathname) ? 'download' : /\/support\/?$/.test(location.pathname) ? 'support' : 'home';
+  const page = $('main')?.id;
   $$('.top nav a').forEach((a) => a.dataset.page === page && a.setAttribute('aria-current', 'page'));
+
+  const query = $('#faqQuery');
+  if (query) {
+    const entries = $$('.faq details');
+    const reset = $('#faqReset');
+    $('.faq-search').hidden = false;
+    function filter() {
+      const word = query.value.trim().toLowerCase();
+      let matches = 0;
+      entries.forEach((entry) => {
+        entry.hidden = !entry.textContent.toLowerCase().includes(word);
+        if (!entry.hidden) matches++;
+      });
+      reset.hidden = !word;
+      $('#faqStatus').textContent = !word ? '' : matches ? `找到 ${matches} 个相关问题` : '没有找到相关问题。可以换个关键词，或用邮件联系我们。';
+    }
+    query.addEventListener('input', filter);
+    reset.addEventListener('click', () => {
+      query.value = '';
+      filter();
+      query.focus();
+    });
+    filter();
+  }
+
+  // 目录从协议正文生成，避免更新条款时维护两份标题。
+  const article = $('.doc');
+  if (article) {
+    const nav = document.createElement('nav');
+    nav.className = 'contents';
+    nav.setAttribute('aria-label', '本页目录');
+    const title = document.createElement('b');
+    title.textContent = '本页目录';
+    nav.append(title);
+    $$('.doc h2').forEach((heading, index) => {
+      heading.id ||= 'section-' + (index + 1);
+      heading.tabIndex = -1;
+      const a = document.createElement('a');
+      a.href = '#' + heading.id;
+      a.textContent = heading.textContent;
+      nav.append(a);
+    });
+    const layout = document.createElement('div');
+    layout.className = 'reading';
+    article.before(layout);
+    layout.append(nav, article);
+    const back = document.createElement('a');
+    back.className = 'back-top';
+    back.href = '#policy';
+    back.textContent = '回到目录 ↑';
+    article.after(back);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && article.contains(target)) target.scrollIntoView();
+  }
 
   // 统计：只记「哪天、哪个页面、几次」，不记 IP、不用 Cookie、不给访客编号（服务端见 xiwu-server worker/src/stats.ts）。
   // 「今天第一次来」「头一回来」「今天第一次点」都只看本机浏览器里记的标记，服务端不认人。

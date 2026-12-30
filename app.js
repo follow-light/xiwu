@@ -16,90 +16,144 @@
 
   // ---------- 1 能打勾的手机 ----------
   const TODO = [
-    { a: 'milk', name: '鲜牛奶', line: '过期 2 天', over: true },
-    { a: 'toast', name: '全麦吐司', line: '今天到期' },
-    { a: 'brush', name: '牙刷头', line: '今天该换' },
-    { a: 'ibu', name: '布洛芬', line: '30 天后到期' },
+    { a: 'toast', name: '全麦吐司', place: '橱柜', line: '过期 1 天', over: true },
+    { a: 'milk', name: '鲜牛奶', place: '冰箱 · × 2', line: '今天到期' },
+    { a: 'brush', name: '牙刷头', place: '浴室', line: '今天该换' },
   ];
-  let left = TODO.length;
-  const heroMood = () => (left === 0 ? 'happy' : TODO.some((t, i) => t.over && !$$('.row')[i]?.classList.contains('done')) ? 'worry' : 'normal');
-  function drawHero() {
-    $('#left').textContent = left;
-    $('#ringFg').style.strokeDashoffset = 163.4 * (left / TODO.length);
-    $('#mascotHero').innerHTML = mascot(heroMood());
-  }
-  $('#rows').innerHTML = TODO.map((t, i) => `
-    <button class="row" data-i="${i}" aria-pressed="false">
+  $('#rows').innerHTML = TODO.map((t) => `
+    <button class="row" aria-pressed="false">
       <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
       <span class="ph" aria-hidden="true"><img src="${art(t.a)}" alt=""></span>
-      <span class="t"><b>${t.name}</b><small class="${t.over ? 'over' : ''}">${t.line}</small></span>
-    </button>`).join('');
-  $$('.row').forEach((el) => el.addEventListener('click', () => {
+      <span class="t"><b>${t.name}</b><small>${t.place}</small></span>
+      <span class="due${t.over ? ' over' : ''}">${t.line}</span>
+    </button>`).join('') + `
+    <div class="coming"><img src="${art('egg')}" width="38" height="38" alt="">
+      <div><b>快到了 2 件</b><small>鸡蛋、原味酸奶</small></div></div>`;
+  const rows = $$('#rows button');
+  function drawHero() {
+    const remaining = rows.filter((el) => el.getAttribute('aria-pressed') === 'false');
+    const left = remaining.length;
+    $('#left').textContent = left || '都处理好了';
+    $('#todoLabel').hidden = !left;
+    $('#ringText').textContent = `${TODO.length - left}/${TODO.length}`;
+    $('#ringFg').style.strokeDashoffset = 163.4 * (left / TODO.length);
+    const overdue = remaining.some((el) => el.querySelector('.over'));
+    $('#mascotHero').innerHTML = mascot(left === 0 ? 'happy' : overdue ? 'worry' : 'normal');
+    $('#demoTip').textContent = left === TODO.length ? '点一下物品，试试勾掉今天的待办' : '再点一次已勾选的物品，撤销操作';
+  }
+  rows.forEach((el) => el.addEventListener('click', () => {
     $('#rows').classList.add('touched');
-    const done = el.classList.toggle('done');
-    el.setAttribute('aria-pressed', done);
-    left += done ? -1 : 1;
+    el.setAttribute('aria-pressed', el.classList.toggle('done'));
     drawHero();
   }));
 
   // ---------- 2 说一句（App 解析规则的简化版） ----------
   const LIB = { 牛奶: 7, 鸡蛋: 30, 吐司: 5, 酸奶: 21, 牙刷头: 90, 布洛芬: null, 面包: 3, 猫粮: 30, 隐形眼镜: 30 };
   const NUM = { 一: 1, 两: 2, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+  const cnNum = (s) => {
+    if (/^\d+$/.test(s)) return Number(s);
+    const m = s.match(/^([二两三四五六七八九])?十([一二三四五六七八九])?$/);
+    return m ? (NUM[m[1]] ?? 1) * 10 + (NUM[m[2]] ?? 0) : NUM[s];
+  };
+  const after = /(\d+|[一两二三四五六七八九十]{1,3})\s*(天|周|个月)(?:以|之)?后/;
+  const weekDay = /(下下|下|本|这)?个?(?:周|星期|礼拜)([一二三四五六日天])/;
+  const fullDate = /(?:(\d{4})[年./-])?(\d{1,2})[月./-](\d{1,2})(?!\d|\s*(?:升|毫升|ml|l|kg|g|克|斤|元|块|米|cm|个|盒|包|瓶|袋))[日号]?/i;
+  const monthOnly = /(?:\d{4}年)?\d{1,2}月(?!\d)/;
+  // undefined 表示没有给日期，null 表示用户给了时间但需要核对，不能套常用天数。
   function when(s) {
     let m;
-    if (/今天/.test(s)) return addDays(now, 0);
+    if (/今天(?!\s*(?:刚|又|去|在)?(?:买|囤|拿|收|到货))/.test(s)) return addDays(now, 0);
     if (/明天/.test(s)) return addDays(now, 1);
+    if (/大后天/.test(s)) return addDays(now, 3);
     if (/后天/.test(s)) return addDays(now, 2);
-    if ((m = s.match(/(\d+|[一两二三四五六七八九十])\s*天后/))) return addDays(now, Number(m[1]) || NUM[m[1]]);
-    if ((m = s.match(/下周([一二三四五六日天])/))) { const t = '日一二三四五六'.indexOf(m[1] === '天' ? '日' : m[1]); return addDays(now, 7 - now.getDay() + t); }
-    if ((m = s.match(/(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?/))) return m[3] ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(+m[1], +m[2], 0);
-    if ((m = s.match(/(\d{1,2})月(\d{1,2})日/))) return new Date(now.getFullYear(), m[1] - 1, +m[2]);
-    return null;
+    if ((m = s.match(after))) {
+      const n = cnNum(m[1]);
+      if (!n || n > 36500) return null;
+      if (m[2] !== '个月') return addDays(now, n * (m[2] === '周' ? 7 : 1));
+      const last = new Date(now.getFullYear(), now.getMonth() + n + 1, 0);
+      last.setDate(Math.min(now.getDate(), last.getDate()));
+      return last;
+    }
+    // 放在「N 周后」之后。没说哪周、这周又已经过了的，算下周（和 App 一致）
+    if ((m = s.match(weekDay))) {
+      const weekday = now.getDay() || 7;
+      const target = '一二三四五六日'.indexOf(m[2] === '天' ? '日' : m[2]) + 1;
+      const weeks = m[1] === '下下' ? 2 : m[1] === '下' || (!m[1] && target < weekday) ? 1 : 0;
+      return addDays(now, target - weekday + 7 * weeks);
+    }
+    if ((m = s.match(fullDate))) {
+      let year = m[1] ? Number(m[1]) : now.getFullYear();
+      const month = Number(m[2]) - 1, day = Number(m[3]);
+      let date = new Date(year, month, day);
+      if (!m[1] && date < addDays(now, -30)) date = new Date(++year, month, day);
+      return date.getFullYear() === year && date.getMonth() === month && date.getDate() === day ? date : null;
+    }
+    if (monthOnly.test(s)) return null;
   }
   function parse(text) {
     const out = [];
     for (const raw of text.split(/[，,、。；;]|还有|和/).map((s) => s.trim()).filter(Boolean)) {
       const d = when(raw);
-      let name = raw.replace(/买了|今天|明天|后天|下周.|\d+\s*天后|[一两二三四五六七八九十]\s*天后|\d{4}年\d{1,2}月(\d{1,2}日)?|\d{1,2}月\d{1,2}日|过期|到期|该换|的/g, '');
-      let qty = 1;
-      const q = name.match(/^(\d+|[一两二三四五六七八九十])\s*(盒|瓶|袋|个|包|支|罐|斤)?/);
-      if (q) { qty = Number(q[1]) || NUM[q[1]] || 1; name = name.slice(q[0].length); }
+      let name = raw.replace(after, '').replace(weekDay, '').replace(fullDate, '').replace(monthOnly, '')
+        .replace(/买了|今天|明天|大后天|后天|过期|到期|该换|的/g, '');
+      const q = name.match(/^(\d+(?![\d.]|\s*(?:升|毫升|ml|l|kg|g|克))|[一两二三四五六七八九十])\s*(盒|瓶|袋|个|包|支|罐|斤)?/);
+      const qty = q ? Number(q[1]) || NUM[q[1]] || 1 : 1;
+      if (q) name = name.slice(q[0].length);
       name = name.trim().slice(0, 12);
-      if (!name) { if (d && out.length) out[out.length - 1].due = d; continue; }
-      const days = Object.entries(LIB).find(([k]) => name.includes(k));
-      out.push({ name, qty, due: d ?? (days && days[1] ? addDays(now, days[1]) : null), cycle: /该换|牙刷/.test(raw) });
+      if (!name) {
+        if (d !== undefined && out.length) out[out.length - 1].due = d;
+        continue;
+      }
+      const previous = [...out].reverse().find(x => x.name === name);
+      if (!q && previous && previous.due === undefined && d !== undefined) {
+        previous.due = d;
+        continue;
+      }
+      out.push({ name, qty, due: d, cycle: /该换|牙刷/.test(raw) });
     }
-    return out.slice(0, 6);
+    return out.slice(0, 6).map(item => {
+      const days = Object.entries(LIB).find(([k]) => item.name.includes(k))?.[1];
+      if (item.due === undefined && days) item.due = addDays(now, days);
+      return item;
+    });
   }
   const pic = (name) => { const k = Object.entries(ART).find(([w]) => name.includes(w)); return k ? `<img class="pic" src="${art(k[1])}" alt="">` : ''; };
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function drawCards(text) {
     $('#cards').innerHTML = parse(text).map((c, i) => `<div class="card" style="animation-delay:${i * 60}ms">
       ${pic(c.name)}<div>${c.qty > 1 ? `<span class="q num">×${c.qty}</span>` : ''}<b>${esc(c.name)}</b>
-      <span>${c.due ? `${dayText(c.due)}${c.cycle ? '该换' : '到期'}` : '选个日期'}</span></div></div>`).join('');
+      <span>${c.due ? `${dayText(c.due)}${c.cycle ? '该换' : '到期'}` : '请确认日期'}</span></div></div>`).join('');
   }
   const sayInput = $('#sayInput');
   let sayTimer;
   sayInput.addEventListener('input', () => { clearTimeout(sayTimer); sayTimer = setTimeout(() => drawCards(sayInput.value), 180); });
   $$('[data-say]').forEach((b) => b.addEventListener('click', () => { sayInput.value = b.dataset.say; drawCards(b.dataset.say); }));
   // 一进来就有结果可看：先用第一句示例
-  drawCards($('[data-say]').dataset.say);
+  sayInput.value = $('[data-say]').dataset.say;
+  drawCards(sayInput.value);
 
   // ---------- 3 每天早上一条 ----------
-  const PLAN = { 0: [['鲜牛奶过期 2 天', true], ['全麦吐司今天到期'], ['牙刷头今天该换']], 2: [['鸡蛋 后天到期']], 5: [['猫粮 5 天后到期'], ['酸奶 5 天后到期']] };
+  const PLAN = {
+    0: { count: 3, text: '全麦吐司过期 1 天、鲜牛奶今天到期、牙刷头今天该换', over: true },
+    2: { count: 1, text: '鸡蛋今天到期、今天是妈妈 58 岁生日' },
+    4: { count: 0, text: '酸奶明天到期' },
+    5: { count: 1, text: '酸奶今天到期' },
+  };
   function drawDay(k) {
     const items = PLAN[k];
     $$('#strip button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k == k));
     $('#lockDate').textContent = `${md(addDays(now, k))} 星期${WD[addDays(now, k).getDay()]}`;
     $('#note').classList.toggle('off', !items);
     $('#quiet').classList.toggle('on', !items);
+    $('#note').setAttribute('aria-hidden', String(!items));
+    $('#quiet').setAttribute('aria-hidden', String(!!items));
     if (!items) return;
-    $('#noteTitle').textContent = `今天 ${items.length} 件要处理`;
-    $('#noteBody').textContent = items.map((x) => x[0]).join('、');
+    $('#noteTitle').textContent = items.count ? `今天 ${items.count} 件要处理` : '提个醒';
+    $('#noteBody').textContent = items.text;
   }
   $('#strip').innerHTML = Array.from({ length: 7 }, (_, k) => {
-    const d = addDays(now, k), has = PLAN[k], over = has && has.some((x) => x[1]);
-    return `<button data-k="${k}" class="${has ? 'has' : ''} ${over ? 'over' : ''}" aria-pressed="false">${k === 0 ? '今' : WD[d.getDay()]}<b class="num">${d.getDate()}</b><i></i></button>`;
+    const d = addDays(now, k), has = PLAN[k], over = has?.over;
+    return `<button data-k="${k}" aria-label="${md(d)}${has ? '有提醒' : '无提醒'}" class="${has ? 'has' : ''} ${over ? 'over' : ''}" aria-pressed="false">${k === 0 ? '今' : WD[d.getDay()]}<b class="num">${d.getDate()}</b><i></i></button>`;
   }).join('');
   $$('#strip button').forEach((b) => b.addEventListener('click', () => drawDay(+b.dataset.k)));
   drawDay(0);
@@ -145,7 +199,11 @@
   fetch('./downloads.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((m) => {
-      const ios = (m?.platforms || []).find((p) => p.platform === 'ios');
+      const available = (key) => m?.platforms?.find((p) => p.platform === key && p.status === 'available' && p.actionUrl);
+      const ios = available('ios'), android = available('android');
+      const label = (p) => [p.name, p.version?.split('+')[0]].filter(Boolean).join(' · ');
+      if (android) $('#ctaAndroidVersion').textContent = label(android);
+      if (ios) $('#ctaIosVersion').textContent = label(ios);
       if (!ios || ios.status !== 'available' || !ios.actionUrl) return;
       ctaI.href = ios.actionUrl;
       $('#ctaIosLabel').textContent = 'App Store';

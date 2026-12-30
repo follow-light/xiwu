@@ -9,7 +9,8 @@
     $('#optAndroid').hidden = !android;
     $('#optIos').hidden = !ios;
     $('#howAndroid').hidden = !android;
-    $('.dl-get').classList.toggle('one', android !== ios);
+    $('.hash').hidden = !android;
+    $('.dl-panel').hidden = !android && !ios;
   };
   if (os === 'android') show(true, false);
   else if (os === 'ios') show(false, true);
@@ -23,8 +24,10 @@
   if (os !== 'desktop') {
     more.hidden = false;
     more.addEventListener('click', () => {
-      show(true, true);
-      more.hidden = true;
+      const expanded = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(expanded));
+      more.textContent = expanded ? '收起其他设备' : '查看其他设备';
+      show(expanded || os === 'android', expanded || os === 'ios');
     });
   }
 
@@ -37,37 +40,38 @@
     link.removeAttribute('tabindex');
   };
 
-  fetch('../downloads.json', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((m) => {
-      const a = (m.platforms || []).find((p) => p.platform === 'android');
-      const i = (m.platforms || []).find((p) => p.platform === 'ios');
-      if (a) {
-        set('android.line', [ver(a.version), mb(a.size)].filter(Boolean).join(' · '));
-        if (a.minimumSystem) set('android.minimumSystem', a.minimumSystem);
-        set('android.sha256', a.sha256 || '—');
-        if (a.status === 'available' && a.actionUrl) {
-          const link = $('#apkLink');
-          enable(link, a.actionUrl);
-          link.addEventListener('click', () => window.Xiwu.trackClick(`apk:${a.version}`));
+  const status = $('.download-status');
+  async function loadVersions() {
+    status.hidden = true;
+    set('android.line', '读取版本中…');
+    set('ios.line', '读取版本中…');
+    try {
+      const response = await fetch('../downloads.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('manifest');
+      const { platforms } = await response.json();
+      if (!Array.isArray(platforms) || !platforms.length) throw new Error('platforms');
+      for (const platform of ['android', 'ios']) {
+        const p = platforms.find((item) => item.platform === platform);
+        const android = platform === 'android';
+        if (p?.minimumSystem) set(platform + '.minimumSystem', p.minimumSystem);
+        if (p?.status !== 'available' || !p.actionUrl) {
+          set(platform + '.line', '暂未开放下载');
+          continue;
+        }
+        const link = $(android ? '#apkLink' : '#iosLink');
+        enable(link, p.actionUrl);
+        set(platform + '.line', [ver(p.version), android && mb(p.size)].filter(Boolean).join(' · '));
+        if (android) {
+          set('android.sha256', p.sha256 || '—');
+          link.onclick = () => window.Xiwu.trackClick(`apk:${p.version}`);
         }
       }
-      if (i) {
-        if (i.minimumSystem) set('ios.minimumSystem', i.minimumSystem);
-        if (i.status === 'available' && i.actionUrl) {
-          set('ios.line', ver(i.version));
-          enable($('#iosLink'), i.actionUrl);
-        } else set('ios.line', '即将上架');
-      }
-    })
-    .catch(() => {
-      // 清单读不到：按钮保持不可点（避免下到错的版本），但要告诉人怎么办
-      set('android.line', '暂时读不到');
-      set('ios.line', '暂时读不到');
-      const tip = document.createElement('p');
-      tip.className = 'dl-note';
-      tip.setAttribute('role', 'status');
-      tip.textContent = '暂时拿不到版本信息，刷新一下再试；还不行就发邮件到 freshcycle@163.com。';
-      $('.dl-get').after(tip);
-    });
+    } catch {
+      set('android.line', '无法读取版本');
+      set('ios.line', '无法读取版本');
+      status.hidden = false;
+    }
+  }
+  $('#retry').addEventListener('click', loadVersions);
+  loadVersions();
 })();
